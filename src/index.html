@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <title>SkillForge – Evidence-Based Personal Learning System</title>
+    <meta
+      name="description"
+      content="Plan learning goals, build skill roadmaps, practice active recall, schedule spaced repetition, and track mastery locally in your browser."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SkillForge" />
+    <meta property="og:title" content="SkillForge – Evidence-Based Personal Learning System" />
+    <meta
+      property="og:description"
+      content="Plan learning goals, build skill roadmaps, practice active recall, schedule spaced repetition, and track mastery locally in your browser."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SkillForge – Evidence-Based Personal Learning System" />
+    <meta
+      name="twitter:description"
+      content="Plan learning goals, build skill roadmaps, practice active recall, schedule spaced repetition, and track mastery locally in your browser."
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SkillForge" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SkillForge",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Personal learning management system built around goal-directed learning, retrieval practice, spaced repetition, deliberate practice, feedback, and transfer of learning.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('skillforge_workspace_v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            var theme = parsed && parsed.data && parsed.data.settings && parsed.data.settings.theme;
+            if (theme === 'dark') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              document.documentElement.classList.add('dark');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <sf-root></sf-root>
+    <noscript>SkillForge requires JavaScript enabled in your browser to run locally.</noscript>
+  </body>
+</html>

@@ -1,0 +1,1397 @@
+# Project: SkillForge – Personal Learning Management System
+
+## 1. Role & Objective
+
+Act as a Senior Angular Frontend Architect, Senior Angular Developer, UI/UX Designer, and Web Performance & SEO Specialist.
+
+Your task is to design and develop a complete, modern, professional frontend web application named **SkillForge**.
+
+SkillForge is a personal learning management system designed to help users learn ANY skill or subject more effectively by applying evidence-based learning principles.
+
+The application must be completely generic and customizable. It must NOT be restricted to programming, academic studies, languages, or any particular domain.
+
+Users should be able to use it to learn:
+
+- Programming and Software Engineering.
+- Foreign Languages.
+- Mathematics and Science.
+- Design and Creative Skills.
+- Business and Management.
+- Professional Certifications.
+- Any other personal or professional skill.
+
+The application should help users plan, organize, execute, review, evaluate, and measure their learning journeys.
+
+This is a real, fully functional frontend web application, not a static UI prototype.
+
+**Important architectural constraint:** This is a frontend-only project. All application functionality, calculations, state management, and data persistence must be implemented in Angular and the browser. Use `localStorage` for persistent application data.
+
+Do not create or introduce a backend, REST API, database server, authentication server, or cloud dependency.
+
+---
+
+## 2. Technology Stack
+
+Use the following technologies:
+
+### Core Framework
+
+- Angular using a current stable version.
+- TypeScript with strict type checking.
+- Angular CLI.
+- Angular Router.
+- RxJS and/or Angular Signals for state management.
+- Angular Reactive Forms for form management and validation.
+- Standalone components and a modular Angular architecture.
+
+### UI Framework and Styling
+
+- Bootstrap 5.
+- Bootstrap Grid and responsive utilities.
+- Font Awesome for all application icons.
+- Custom CSS for application-specific components and layouts.
+- CSS variables for centralized theme management.
+- CSS Flexbox and CSS Grid where appropriate.
+- CSS transitions and animations for subtle interactions.
+
+### Browser Storage
+
+- Browser `localStorage` as the primary and only persistent application data store.
+- A centralized Angular storage service.
+- Versioned storage structure.
+- Data validation and migration support.
+- JSON export and import for backup and restore.
+
+### Charts and Data Visualization
+
+Use a modern Angular-compatible charting library.
+
+Preferred option:
+- Chart.js with ng2-charts.
+
+Charts must be generated from actual application data.
+
+### Additional Libraries
+
+Use these packages when required:
+
+- `@angular/ssr` for public-page server rendering or prerendering when appropriate.
+- `@fortawesome/angular-fontawesome`.
+- `@fortawesome/fontawesome-svg-core`.
+- `@fortawesome/free-solid-svg-icons`.
+- `@fortawesome/free-regular-svg-icons`.
+- `@fortawesome/free-brands-svg-icons`.
+- `chart.js`.
+- `ng2-charts`.
+- `date-fns` for date calculations and formatting.
+- `sweetalert2` for polished confirmation dialogs and alerts.
+- `jspdf` and `jspdf-autotable` for PDF exports.
+- `xlsx` for Excel exports.
+- `file-saver` when useful for client-side file downloads.
+- `@angular/service-worker` for optional PWA and offline support.
+
+Do not install unnecessary packages. Evaluate compatibility with the selected Angular version before adding any library.
+
+Use npm packages and locally bundled assets wherever possible. Avoid unnecessary CDN dependencies.
+
+---
+
+## 3. Architecture & Technical Constraints
+
+### Frontend-Only Architecture
+
+The entire application must run in the browser.
+
+The application must NOT depend on:
+
+- ASP.NET Core.
+- C#.
+- Entity Framework.
+- SQL Server.
+- SQLite.
+- Any relational or NoSQL database.
+- Backend REST APIs.
+- External authentication providers.
+- Cloud storage.
+- Server-side business logic.
+- Paid external services.
+
+All application operations must be implemented in Angular.
+
+Examples:
+
+- Creating, updating, and deleting learning goals.
+- Calculating learning progress.
+- Scheduling spaced repetition reviews.
+- Generating dashboard statistics.
+- Analyzing learning weaknesses.
+- Producing reports and charts.
+- Managing learning sessions.
+- Exporting and importing user data.
+
+All of these operations must work without a backend.
+
+### Recommended Angular Project Structure
+
+Use a maintainable, feature-oriented structure similar to:
+
+src/
+  app/
+    core/
+      services/
+      storage/
+      state/
+      models/
+      configuration/
+    shared/
+      components/
+      directives/
+      pipes/
+      validators/
+      layouts/
+    features/
+      dashboard/
+      learning-goals/
+      roadmap/
+      assessments/
+      learning-sessions/
+      active-recall/
+      review-center/
+      practice/
+      projects/
+      resources/
+      reports/
+      settings/
+    layouts/
+      main-layout/
+      auth-free-layout/
+    app.routes.ts
+    app.config.ts
+  assets/
+    images/
+    icons/
+    styles/
+  environments/
+  styles.css
+  index.html
+
+Adapt this structure when necessary, but maintain clear separation of responsibilities.
+
+### Architecture Principles
+
+Apply:
+
+- Separation of concerns.
+- Single Responsibility Principle.
+- Reusable components.
+- Reusable services.
+- Feature-based organization.
+- Strong TypeScript typing.
+- Consistent naming conventions.
+- Lazy loading for feature routes.
+- Centralized state management.
+- Centralized storage access.
+- Consistent error handling.
+
+Do not put all application logic inside components.
+
+Components should focus primarily on presentation and user interaction.
+
+Services should handle application operations, calculations, storage access, and shared business rules.
+
+Use interfaces and TypeScript models for all important application data.
+
+Avoid unnecessary abstractions and overengineering.
+
+---
+
+## 4. Core Learning Philosophy
+
+The application must be built around these seven learning principles:
+
+1. Goal-Directed Learning.
+2. Prior Knowledge.
+3. Retrieval Practice.
+4. Spaced Practice.
+5. Deliberate Practice.
+6. Feedback.
+7. Transfer of Learning.
+
+Each principle must have actual functionality inside the application, not just an informational description.
+
+---
+
+## 5. Main Modules & Features
+
+### A. Dashboard
+
+Create a professional dashboard displaying:
+
+- Total learning goals.
+- Active learning goals.
+- Completed goals.
+- Total learning hours.
+- Learning hours this week.
+- Current learning streak.
+- Overall learning progress.
+- Upcoming review sessions.
+- Overdue reviews.
+- Upcoming learning tasks.
+- Recent learning activities.
+- Weekly learning activity chart.
+- Learning progress chart.
+- Skills distribution chart.
+
+Include quick actions:
+
+- Create New Goal.
+- Start Learning Session.
+- Add Learning Resource.
+- Review Due Topics.
+- View Reports.
+
+Dashboard data must be calculated dynamically from actual records stored in localStorage.
+
+Do not use fake statistics or static sample values in production functionality.
+
+Display meaningful empty states when the user has not entered data.
+
+### B. Learning Goals Management
+
+Users must be able to create unlimited learning goals, subject to browser storage capacity.
+
+Each goal should contain:
+
+- Goal Title.
+- Description.
+- Category.
+- Motivation / Why I want to learn this.
+- Expected Outcome.
+- Start Date.
+- Target Completion Date.
+- Priority.
+- Difficulty Level.
+- Current Status.
+- Estimated Learning Hours.
+- Actual Learning Hours.
+- Progress Percentage.
+- Notes.
+
+Allow users to define measurable success criteria.
+
+Support goal statuses:
+
+- Not Started.
+- Planning.
+- In Progress.
+- On Hold.
+- Completed.
+- Archived.
+
+Users must be able to:
+
+- Create goals.
+- Edit goals.
+- Delete goals.
+- Archive and restore goals.
+- Search goals.
+- Filter goals.
+- Sort goals.
+- View goal details.
+- Track goal progress.
+
+Progress must be calculated from actual related learning activities and completed items wherever appropriate.
+
+### C. Learning Roadmap & Curriculum
+
+Every learning goal should support a customizable learning roadmap.
+
+Structure:
+
+Goal → Skills → Topics → Learning Tasks.
+
+Example:
+
+Goal: Learn ASP.NET Core Advanced Development.
+
+Skills:
+- Web API Architecture.
+- Authentication.
+- Database Optimization.
+- Performance.
+- Testing.
+
+Topics:
+- Dependency Injection.
+- Middleware.
+- JWT Authentication.
+- EF Core Optimization.
+- Caching.
+
+Tasks:
+- Study the topic.
+- Read documentation.
+- Watch a tutorial.
+- Solve exercises.
+- Build a practical example.
+- Complete an assessment.
+
+Each item must support:
+
+- Title.
+- Description.
+- Status.
+- Priority.
+- Estimated Duration.
+- Actual Duration.
+- Due Date.
+- Completion Date.
+- Notes.
+- Learning Resources.
+
+Provide both hierarchical and visual roadmap views.
+
+Allow users to add, edit, delete, reorder, and complete roadmap items.
+
+Keep parent-child relationships consistent when modifying or deleting related items.
+
+### D. Prior Knowledge & Placement Assessment
+
+Before starting a new goal or skill, users should be able to evaluate their existing knowledge.
+
+Implement:
+
+- Custom placement assessments.
+- Multiple-choice questions.
+- True/False questions.
+- Open-ended questions.
+- Self-assessment ratings.
+- Confidence ratings.
+- Knowledge level tracking.
+
+Allow users to mark topics as:
+
+- Unknown.
+- Beginner.
+- Intermediate.
+- Advanced.
+- Mastered.
+
+Use assessment results to identify knowledge gaps and help users prioritize what to learn.
+
+Do not automatically assume that a topic is mastered just because it has been marked as completed.
+
+### E. Learning Sessions & Time Tracking
+
+Create a dedicated learning session module.
+
+Users can:
+
+- Start a learning session.
+- Pause a session.
+- Resume a session.
+- End a session.
+- Manually record a past session.
+
+Each session should be associated with a goal and optionally a skill or topic.
+
+Record:
+
+- Start Time.
+- End Time.
+- Duration.
+- Session Date.
+- Learning Activity Type.
+- What I Learned.
+- Challenges Encountered.
+- Notes.
+- Self-rated Focus Level.
+- Session Outcome.
+
+Provide a session history with filtering by goal, date, and activity type.
+
+Include a Pomodoro timer as an optional feature.
+
+Timer calculations must remain accurate even when the browser tab is inactive. Calculate elapsed time using timestamps rather than relying exclusively on repeated interval increments.
+
+Persist active session state so that the application can recover it after a page refresh.
+
+### F. Retrieval Practice & Active Recall
+
+Create a dedicated active recall system.
+
+Users can create flashcards containing:
+
+- Question.
+- Answer.
+- Explanation.
+- Related Goal.
+- Related Skill.
+- Related Topic.
+- Difficulty.
+
+Support:
+
+- Flashcard review.
+- Question and answer reveal.
+- Self-assessment.
+- Confidence rating.
+- Custom quizzes.
+- Multiple-choice questions.
+- Open-ended questions.
+
+Users should attempt to answer before revealing the correct answer.
+
+Track correct answers, incorrect answers, confidence, and review history.
+
+### G. Spaced Repetition & Review Scheduling
+
+Implement a spaced repetition system.
+
+The application should automatically schedule future reviews based on:
+
+- Previous review date.
+- User's answer quality.
+- Difficulty.
+- Confidence.
+- Review history.
+
+Use a configurable scheduling algorithm inspired by established spaced repetition approaches such as SM-2.
+
+Suggested default intervals:
+
+- 1 day.
+- 3 days.
+- 7 days.
+- 14 days.
+- 30 days.
+
+These intervals must adapt based on user performance.
+
+Provide:
+
+- Review Calendar.
+- Due Today.
+- Overdue Reviews.
+- Upcoming Reviews.
+- Review History.
+
+Users should be able to modify review schedules manually.
+
+Store review history separately from the current review schedule.
+
+Ensure date calculations are consistent and account for local date and time behavior.
+
+### H. Deliberate Practice & Weakness Analysis
+
+The application must identify areas that need improvement.
+
+Track:
+
+- Frequently incorrect questions.
+- Low-confidence topics.
+- Repeated mistakes.
+- Poor assessment results.
+- Overdue learning tasks.
+- Topics with insufficient practice.
+
+Create a Weakness Analysis section.
+
+Allow users to create targeted practice tasks for weak areas.
+
+Provide recommendations based on recorded performance, using transparent rules rather than pretending to have AI capabilities that are not implemented.
+
+### I. Feedback & Performance Evaluation
+
+After each learning session, task, or assessment, allow users to record feedback.
+
+Include:
+
+- What went well?
+- What was difficult?
+- What mistakes did I make?
+- What should I improve?
+- How confident am I?
+- What should I do next?
+
+Support progress comparisons across different dates.
+
+Show historical performance and improvements.
+
+### J. Practical Projects & Transfer of Learning
+
+Create a module for applying acquired knowledge in practical scenarios.
+
+Users can create:
+
+- Projects.
+- Practical challenges.
+- Real-world exercises.
+- Case studies.
+- Portfolio activities.
+
+Each project should contain:
+
+- Title.
+- Description.
+- Related Learning Goal.
+- Skills Applied.
+- Start Date.
+- Due Date.
+- Status.
+- Deliverables.
+- Evaluation Criteria.
+- Final Result.
+- Lessons Learned.
+
+Users should be able to evaluate how effectively they can apply their knowledge outside theoretical exercises.
+
+### K. Learning Resources Library
+
+Allow users to save learning resources.
+
+Supported resource types:
+
+- Websites.
+- Books.
+- Videos.
+- Courses.
+- PDF resources.
+- Documentation.
+- Personal notes.
+
+Each resource should support:
+
+- Title.
+- Description.
+- URL.
+- Resource Type.
+- Related Goal.
+- Related Skill.
+- Related Topic.
+- Rating.
+- Completion Status.
+
+Important browser limitation:
+
+Do not pretend that browser localStorage can safely store arbitrary local file paths or large PDF files.
+
+Store resource metadata and URLs in localStorage. Use browser file selection for temporary file access where appropriate. Do not claim that a selected local file will remain accessible after the user closes the browser unless a proper supported persistence mechanism has been implemented.
+
+---
+
+## 6. Reports & Analytics
+
+This is a major feature and must be implemented carefully.
+
+Create a dedicated Reports & Analytics module.
+
+Include:
+
+### Learning Overview
+
+- Total learning hours.
+- Total completed goals.
+- Goal completion rate.
+- Average weekly study time.
+- Average daily study time.
+- Total completed topics.
+- Current and longest learning streak.
+
+### Time Analysis
+
+- Daily learning hours.
+- Weekly learning hours.
+- Monthly learning hours.
+- Learning time per goal.
+- Learning time per category.
+
+Visualizations:
+
+- Daily/weekly/monthly bar charts.
+- Learning activity line chart.
+- Goal distribution pie or doughnut chart.
+
+### Performance Analysis
+
+- Assessment scores over time.
+- Flashcard accuracy.
+- Confidence trends.
+- Topic mastery distribution.
+- Weakest topics.
+- Strongest topics.
+
+### Consistency Analysis
+
+- Learning calendar / heatmap.
+- Active learning days.
+- Missed learning days.
+- Review completion rate.
+- Overdue review statistics.
+
+### Goal Progress Reports
+
+Allow users to select a specific goal and generate a detailed report including:
+
+- Initial knowledge level.
+- Current knowledge level.
+- Completed skills and topics.
+- Learning hours.
+- Assessment improvements.
+- Remaining tasks.
+- Weaknesses.
+- Practical achievements.
+
+### Export Options
+
+Allow exporting reports to:
+
+- PDF.
+- Excel.
+- CSV.
+
+Include date range filters and goal/category filters.
+
+All charts and statistics must use actual application records stored in localStorage.
+
+All export operations must be performed in the browser without a backend.
+
+---
+
+## 7. localStorage Data Management
+
+This section is critical because the application has no backend or database.
+
+### A. Centralized Storage Architecture
+
+Create a dedicated storage service.
+
+Suggested services:
+
+- `LocalStorageService`
+- `LearningGoalService`
+- `RoadmapService`
+- `LearningSessionService`
+- `FlashcardService`
+- `ReviewService`
+- `AssessmentService`
+- `ProjectService`
+- `ResourceService`
+- `AnalyticsService`
+- `SettingsService`
+- `BackupService`
+
+All services that need persistence must communicate through the centralized storage layer.
+
+Components must never directly read or write localStorage.
+
+### B. Storage Structure
+
+Use strongly typed TypeScript interfaces.
+
+A possible storage structure:
+
+- LearningGoals.
+- Skills.
+- Topics.
+- LearningTasks.
+- PlacementAssessments.
+- AssessmentQuestions.
+- AssessmentAttempts.
+- LearningSessions.
+- Flashcards.
+- ReviewSchedules.
+- ReviewHistory.
+- PracticeTasks.
+- FeedbackEntries.
+- PracticalProjects.
+- ProjectDeliverables.
+- LearningResources.
+- LearningCategories.
+- UserSettings.
+
+Use stable unique identifiers for records.
+
+Use ISO 8601 strings for persisted date and time values.
+
+Include a storage schema version.
+
+Example conceptual structure:
+
+{
+  "schemaVersion": 1,
+  "lastUpdatedAt": "ISO-8601 timestamp",
+  "data": {
+    "learningGoals": [],
+    "skills": [],
+    "topics": [],
+    "learningTasks": [],
+    "learningSessions": [],
+    "flashcards": [],
+    "reviewSchedules": [],
+    "reviewHistory": [],
+    "assessments": [],
+    "projects": [],
+    "resources": [],
+    "settings": {}
+  }
+}
+
+Adapt the structure as the application evolves.
+
+### C. Data Integrity
+
+Implement:
+
+- Centralized data validation.
+- Unique ID generation.
+- Referential integrity checks.
+- Safe record updates.
+- Safe record deletion.
+- Handling of missing or malformed data.
+- Storage quota error handling.
+- Version compatibility checks.
+- Storage schema migrations.
+- Recovery mechanisms where possible.
+
+Do not assume that localStorage always contains valid data.
+
+Do not overwrite existing user data with default demo data.
+
+Use safe initialization behavior.
+
+When a storage operation fails, display a clear and useful error notification.
+
+For related record updates, prepare and validate the complete updated data before replacing the stored value. Avoid leaving records in an inconsistent state.
+
+### D. Data Backup & Restore
+
+Implement a complete backup and restore feature.
+
+Users must be able to:
+
+- Export all application data to a JSON file.
+- Import a previously exported JSON backup.
+- Validate imported data before applying it.
+- Preview backup information where appropriate.
+- Confirm before replacing current data.
+- Cancel a restore operation.
+- Recover from an invalid or incompatible backup without destroying current data.
+
+Keep a clear backup format and schema version.
+
+Never silently replace existing data.
+
+### E. Data Storage Limitations
+
+localStorage has limited browser storage capacity and is synchronous.
+
+Therefore:
+
+- Avoid storing large binary files.
+- Avoid repeatedly serializing large data unnecessarily.
+- Keep the data model efficient.
+- Handle quota exceptions.
+- Avoid excessive storage writes.
+- Do not store passwords, secrets, or sensitive authentication information.
+- Explain storage limitations in Settings or the backup interface.
+- Encourage users to create regular JSON backups.
+
+Do not claim that data stored in localStorage is encrypted or protected from other scripts running on the same origin.
+
+The application must not require a user account.
+
+Data is stored locally in the user's browser and is not automatically synchronized across devices or browsers.
+
+---
+
+## 8. UI/UX Design Requirements
+
+UI/UX quality is a top priority.
+
+Do NOT create a basic or outdated Bootstrap template.
+
+Design a modern, professional web application inspired by productivity platforms such as Notion, Linear, and modern SaaS dashboards.
+
+### Visual Direction
+
+Use:
+
+- Clean and modern layouts.
+- Professional typography.
+- Consistent spacing.
+- Rounded cards where appropriate.
+- Subtle shadows.
+- Carefully selected colors.
+- Clear visual hierarchy.
+- Font Awesome icons.
+- Attractive data visualization.
+- Consistent interaction patterns.
+- Well-designed forms and tables.
+- Polished buttons and navigation.
+- Subtle hover and focus effects.
+
+Do not overuse gradients, shadows, animations, or decorative elements.
+
+Maintain a professional visual identity.
+
+### Main Layout
+
+Implement:
+
+1. A modern collapsible left sidebar.
+2. A top navigation/header bar.
+3. A central content area.
+4. Consistent page headers.
+5. Breadcrumb navigation where useful.
+6. Search and filter controls.
+7. Contextual action buttons.
+8. Responsive mobile navigation.
+
+### Sidebar Navigation
+
+Include:
+
+- Dashboard.
+- My Goals.
+- Learning Roadmap.
+- Learning Sessions.
+- Active Recall.
+- Review Center.
+- Practice & Weaknesses.
+- Practical Projects.
+- Resources Library.
+- Reports & Analytics.
+- Settings.
+
+Highlight the active route clearly.
+
+### Responsive Design
+
+The application must work properly on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+Use Bootstrap responsive breakpoints and utilities.
+
+Ensure:
+
+- Sidebar behavior adapts to screen size.
+- Tables remain usable on small screens.
+- Forms do not overflow.
+- Cards adapt to available width.
+- Charts resize correctly.
+- Navigation remains accessible.
+- No horizontal scrolling caused by layout defects.
+
+Do not simply shrink the desktop interface on mobile. Adjust the layout and interactions appropriately.
+
+### UX Requirements
+
+- Make navigation intuitive.
+- Minimize unnecessary clicks.
+- Use meaningful empty states.
+- Display clear loading states when needed.
+- Add confirmation dialogs for destructive operations.
+- Provide clear success and error notifications.
+- Validate all inputs.
+- Use appropriate date pickers and numeric controls.
+- Support keyboard navigation.
+- Provide useful tooltips.
+- Make tables searchable, sortable, and filterable.
+- Ensure forms are easy to understand.
+- Use reusable UI components.
+- Avoid overcrowded screens.
+- Use progressive disclosure for advanced features.
+- Prevent accidental duplicate submissions.
+- Keep interactions consistent across modules.
+
+### Themes
+
+Implement:
+
+- Light Theme.
+- Dark Theme.
+
+Users must be able to switch themes from Settings.
+
+Persist the selected theme in localStorage.
+
+Use CSS variables for theme colors.
+
+Avoid duplicating entire component styles for each theme.
+
+---
+
+## 9. Semantic HTML, Accessibility & SEO
+
+These requirements are mandatory.
+
+### A. Semantic HTML
+
+Use appropriate semantic HTML5 elements instead of using `div` for everything.
+
+Use elements such as:
+
+- `<header>`
+- `<nav>`
+- `<main>`
+- `<aside>`
+- `<section>`
+- `<article>`
+- `<footer>`
+- `<figure>`
+- `<figcaption>`
+- `<time>`
+- `<form>`
+- `<label>`
+- `<button>`
+- `<table>`
+- `<thead>`
+- `<tbody>`
+- `<th>`
+- `<td>`
+
+Use semantic elements according to their actual purpose.
+
+Do not replace semantic elements with unnecessary generic containers.
+
+Use buttons for actions and links for navigation.
+
+Do not use clickable `div` elements as substitutes for buttons.
+
+### B. Accessibility
+
+Follow WCAG accessibility best practices.
+
+Implement:
+
+- Proper heading hierarchy.
+- Meaningful image alt text.
+- Accessible form labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Appropriate ARIA attributes when needed.
+- Sufficient color contrast.
+- Accessible modal dialogs.
+- Accessible dropdowns.
+- Screen-reader-friendly notifications.
+- Descriptive link text.
+- Reduced-motion support.
+
+Do not rely on color alone to communicate status.
+
+Ensure Font Awesome icons used in controls have accessible labels when the icon is not merely decorative.
+
+### C. SEO Fundamentals
+
+Improve the technical SEO quality of the application.
+
+Implement:
+
+- Descriptive page titles.
+- Unique meta descriptions for public pages.
+- Correct heading hierarchy.
+- Semantic HTML structure.
+- Descriptive URLs and route names.
+- Canonical URLs where appropriate.
+- Open Graph metadata for public pages.
+- Appropriate social sharing metadata.
+- Descriptive image alt attributes.
+- Optimized image sizes and formats.
+- Internal navigation links.
+- A valid `robots.txt`.
+- A `sitemap.xml` for public indexable pages.
+- Structured data where genuinely appropriate.
+
+Avoid duplicate titles and descriptions.
+
+### D. Angular SEO Considerations
+
+The main learning dashboard and user data pages are application screens, not public search content.
+
+Do not expose personal learning data to search engines.
+
+Use `noindex` metadata for private application routes where appropriate.
+
+For public pages, such as a landing page, about page, or public help content:
+
+- Use Angular SSR or prerendering when appropriate.
+- Ensure page titles and metadata are available to search engine crawlers.
+- Generate valid canonical URLs.
+- Include only public content in the sitemap.
+
+Do not force server rendering onto localStorage-dependent application screens.
+
+If the application is intended to run entirely locally, explain the practical SEO limitations rather than pretending private client-side screens will automatically rank in search engines.
+
+### E. Performance Optimization
+
+Implement:
+
+- Lazy-loaded feature routes.
+- Efficient change detection.
+- Angular Signals or appropriate RxJS patterns.
+- TrackBy or equivalent stable tracking for repeated lists.
+- Optimized images.
+- Minimal unnecessary dependencies.
+- Efficient chart rendering.
+- Reusable components.
+- Avoidance of unnecessary component re-rendering.
+- Production build optimization.
+
+Do not use heavy animations or expensive calculations in frequently rendered templates.
+
+---
+
+## 10. CSS Architecture & Styling Standards
+
+CSS quality is a major priority.
+
+Do not put all styles in a single global stylesheet.
+
+Use a maintainable styling structure.
+
+Suggested organization:
+
+src/
+  styles.css
+  assets/
+    styles/
+      _variables.css
+      _themes.css
+      _typography.css
+      _utilities.css
+      _layout.css
+      _components.css
+
+Use Angular component styles for component-specific rules.
+
+### CSS Requirements
+
+- Use CSS variables for colors, typography, spacing, shadows, and border radius.
+- Use consistent spacing scales.
+- Use reusable styling patterns.
+- Use Flexbox and CSS Grid appropriately.
+- Use Bootstrap utilities where they improve clarity.
+- Avoid unnecessary `!important`.
+- Avoid overly specific selectors.
+- Avoid duplicated CSS.
+- Avoid inline styles unless there is a clear reason.
+- Use responsive media queries when required.
+- Support light and dark themes.
+- Maintain consistent hover, focus, active, and disabled states.
+- Use smooth transitions for appropriate interactions.
+- Respect `prefers-reduced-motion`.
+- Maintain readable and maintainable CSS.
+
+### Design System
+
+Create centralized design tokens for:
+
+- Primary color.
+- Secondary color.
+- Accent color.
+- Success color.
+- Warning color.
+- Danger color.
+- Background colors.
+- Surface colors.
+- Text colors.
+- Border colors.
+- Typography sizes.
+- Font weights.
+- Spacing scale.
+- Border radii.
+- Shadow levels.
+- Z-index layers.
+
+Create reusable styles for:
+
+- Buttons.
+- Cards.
+- Forms.
+- Inputs.
+- Select controls.
+- Dropdowns.
+- Tables.
+- Badges.
+- Modals.
+- Alerts.
+- Toast notifications.
+- Page headers.
+- Breadcrumbs.
+- Empty states.
+- Progress bars.
+- Navigation elements.
+
+Maintain visual consistency across all modules.
+
+---
+
+## 11. Navigation & Routing
+
+Use Angular Router.
+
+Recommended routes:
+
+- `/dashboard`
+- `/goals`
+- `/goals/new`
+- `/goals/:id`
+- `/roadmap`
+- `/sessions`
+- `/active-recall`
+- `/review-center`
+- `/practice`
+- `/projects`
+- `/resources`
+- `/reports`
+- `/settings`
+
+Adapt routes as necessary.
+
+Requirements:
+
+- Use lazy loading for feature areas.
+- Use route parameters for entity details.
+- Provide a 404 Not Found page.
+- Implement meaningful page titles.
+- Preserve browser navigation behavior.
+- Support direct navigation to valid routes.
+- Handle invalid entity IDs gracefully.
+- Highlight the selected navigation item.
+- Use reusable layouts.
+
+Do not introduce login or authentication screens. This application is a local single-user application.
+
+---
+
+## 12. Application Quality & Reliability
+
+The application must include:
+
+- Centralized error handling.
+- Input validation.
+- Strong TypeScript typing.
+- Storage error handling.
+- Data integrity checks.
+- Safe localStorage initialization.
+- Storage schema versioning.
+- Data migration support.
+- Backup and restore.
+- Confirmation before destructive actions.
+- Settings persistence.
+- No hardcoded business logic in components.
+- No fake statistics.
+- No non-functional buttons.
+- No misleading success messages.
+
+### Offline Support
+
+Where practical, implement PWA support using Angular Service Worker.
+
+Cache application assets so the interface can open offline after the initial installation or successful first load.
+
+Ensure all core features that use local data continue to work offline.
+
+Do not make offline functionality dependent on external APIs or remote services.
+
+Clearly distinguish application asset caching from localStorage data persistence.
+
+---
+
+## 13. Testing & Validation
+
+Although this is a frontend-only project, testing is mandatory.
+
+Use Angular-compatible testing tools.
+
+Implement tests for:
+
+- Storage services.
+- Data validation.
+- Storage migrations.
+- Learning goal operations.
+- Roadmap calculations.
+- Learning session calculations.
+- Spaced repetition scheduling.
+- Assessment scoring.
+- Analytics calculations.
+- Data backup and restore.
+- Important component interactions.
+
+Test edge cases such as:
+
+- Empty localStorage.
+- Malformed JSON.
+- Missing records.
+- Invalid IDs.
+- Deleted related records.
+- Storage quota errors.
+- Invalid imported backups.
+- Browser refresh during an active learning session.
+- Date and time boundary conditions.
+- Empty dashboards.
+- Very large learning histories.
+
+Verify responsive behavior at desktop, tablet, and mobile widths.
+
+Do not claim tests passed unless they were actually executed.
+
+---
+
+## 14. Development Workflow
+
+Do not attempt to build the entire application in one massive code-generation step.
+
+Work incrementally using clear development phases.
+
+### Phase 1: Foundation
+
+- Angular project initialization.
+- Project structure.
+- Technology dependencies.
+- TypeScript interfaces and models.
+- Centralized localStorage service.
+- Storage schema and initialization.
+- Storage validation and migration foundation.
+- Main application layout.
+- Sidebar and navigation.
+- Responsive layout.
+- Theme system.
+- Reusable UI components.
+- Global CSS design system.
+
+### Phase 2: Core Learning Management
+
+- Dashboard.
+- Learning Goals.
+- Skills and Topics.
+- Roadmap.
+- Learning Tasks.
+- Search, filtering, and sorting.
+
+### Phase 3: Learning Methodology
+
+- Placement Assessments.
+- Learning Sessions.
+- Active Recall.
+- Flashcards.
+- Spaced Repetition.
+- Review Center.
+
+### Phase 4: Skill Improvement
+
+- Deliberate Practice.
+- Weakness Analysis.
+- Feedback.
+- Practical Projects.
+- Resources Library.
+
+### Phase 5: Analytics
+
+- Dashboard charts.
+- Reports.
+- Performance analysis.
+- Time analysis.
+- Consistency analysis.
+- PDF export.
+- Excel export.
+- CSV export.
+
+### Phase 6: Quality & Delivery
+
+- Testing.
+- Bug fixing.
+- Performance optimization.
+- Data backup and restore.
+- Data validation and recovery.
+- Accessibility improvements.
+- SEO improvements.
+- Offline/PWA support where appropriate.
+- Responsive UI refinement.
+- Production build.
+- Deployment documentation.
+
+At the end of each phase:
+
+1. Review the implemented requirements.
+2. Run the Angular build.
+3. Fix all compilation errors.
+4. Run relevant tests.
+5. Test the implemented functionality.
+6. Verify localStorage operations.
+7. Verify responsive behavior.
+8. Review UI consistency.
+9. Document completed work.
+10. Do not proceed until the current phase is stable.
+
+---
+
+## 15. Important Implementation Rules
+
+1. Every visible button must perform a real action.
+2. Every form must validate and save actual records.
+3. Every saved record must persist after refreshing the browser.
+4. Every dashboard statistic must be calculated from actual localStorage data.
+5. Every chart must display real application data.
+6. Avoid placeholder pages and fake functionality.
+7. Avoid unnecessary complexity and overengineering.
+8. Keep code readable, modular, and maintainable.
+9. Use appropriate Angular patterns and reusable services.
+10. Centralize all persistent data access.
+11. Preserve data integrity and record relationships.
+12. Handle localStorage limitations and errors.
+13. Never silently destroy or overwrite user data.
+14. Use semantic HTML throughout the application.
+15. Maintain responsive layouts on all supported screen sizes.
+16. Use Font Awesome consistently for icons.
+17. Use Bootstrap 5 appropriately without relying on it for the entire visual identity.
+18. Follow accessibility and SEO best practices.
+19. Avoid unnecessary external dependencies.
+20. Do not introduce a backend, database, or API.
+21. Do not claim that a feature is complete until it actually works.
+22. Do not claim that data is synchronized or backed up remotely.
+23. If a feature cannot be fully implemented in a frontend-only architecture, clearly explain the limitation instead of presenting a non-functional feature as completed.
+
+---
+
+## 16. First Task
+
+Before writing implementation code:
+
+1. Analyze the entire project requirements.
+2. Propose the final Angular application architecture.
+3. Define the TypeScript models and interfaces.
+4. Design the localStorage schema and relationships.
+5. Explain the storage strategy, schema versioning, and migration approach.
+6. Define the navigation and routing structure.
+7. Design the UI/UX system, including colors, typography, spacing, and reusable components.
+8. Define the CSS architecture.
+9. Identify the required npm packages.
+10. Explain the SEO, semantic HTML, and accessibility strategy.
+11. Define the implementation phases and tasks.
+12. Identify technical limitations specific to a frontend-only application.
+
+Then begin implementing Phase 1.
+
+Do not just describe the architecture and stop. After presenting the technical plan, start implementing the foundation.
+
+When writing code:
+
+- Show the exact file paths.
+- Provide complete implementation code for each required file.
+- Avoid unexplained placeholders.
+- Do not omit important imports or configuration.
+- Keep related files consistent.
+- Preserve existing functionality when modifying existing code.
+- Run builds and tests where the environment permits.
+- Report any operation that could not actually be executed.
+
+Prioritize a polished, functional, maintainable web application over unnecessary features.
+
+The final result should feel like a professional commercial SaaS-style learning management application, while remaining completely frontend-only and storing user data locally in the browser.

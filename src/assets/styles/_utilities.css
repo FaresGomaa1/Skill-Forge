@@ -1,0 +1,64 @@
+.sf-text-primary {
+  color: var(--sf-text-primary);
+}
+
+.sf-text-secondary {
+  color: var(--sf-text-secondary);
+}
+
+.sf-text-muted {
+  color: var(--sf-text-muted);
+}
+
+.sf-text-accent {
+  color: var(--sf-accent-text);
+}
+
+.sf-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sf-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--sf-accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+  border-radius: var(--sf-radius-sm);
+}
+
+.sf-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Override Bootstrap defaults that clash with dark/light CSS variables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--sf-text-primary);
+  --bs-table-border-color: var(--sf-border);
+  --bs-table-hover-bg: var(--sf-bg-surface-hover);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--sf-bg-surface);
+  color: var(--sf-text-primary);
+  border-color: var(--sf-border-strong);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--sf-bg-surface);
+  color: var(--sf-text-primary);
+  border-color: var(--sf-accent);
+  box-shadow: 0 0 0 3px var(--sf-accent-subtle);
+}
+
+.form-control::placeholder {
+  color: var(--sf-text-muted);
+}

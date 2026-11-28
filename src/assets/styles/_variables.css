@@ -1,0 +1,38 @@
+:root {
+  /* Typography */
+  --sf-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing Scale */
+  --sf-space-1: 0.25rem;
+  --sf-space-2: 0.5rem;
+  --sf-space-3: 0.75rem;
+  --sf-space-4: 1rem;
+  --sf-space-5: 1.25rem;
+  --sf-space-6: 1.5rem;
+  --sf-space-8: 2rem;
+
+  /* Radii */
+  --sf-radius-sm: 6px;
+  --sf-radius-md: 8px;
+  --sf-radius-lg: 12px;
+
+  /* Layout */
+  --sf-sidebar-width: 256px;
+  --sf-sidebar-collapsed-width: 72px;
+  --sf-topbar-height: 60px;
+
+  /* Z-index layers */
+  --sf-z-sticky: 20;
+  --sf-z-sidebar: 30;
+  --sf-z-backdrop: 35;
+  --sf-z-header: 40;
+  --sf-z-modal: 50;
+  --sf-z-toast: 60;
+
+  /* Motion */
+  --sf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sf-duration-fast: 150ms;
+  --sf-duration-normal: 200ms;
+}

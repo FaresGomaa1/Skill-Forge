@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SkillForge monogram icon">
+  <rect width="512" height="512" rx="112" fill="#0F172A" />
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#1E293B" stroke-width="6" />
+  <path d="M168 156h184v52H224v44h108v52H224v52h132v52H168V156z" fill="#3B82F6" />
+  <path d="M168 156h184v52H168v-52z" fill="#60A5FA" />
+  <circle cx="352" cy="340" r="24" fill="#10B981" />
+</svg>

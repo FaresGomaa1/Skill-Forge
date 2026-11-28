@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /welcome
+Disallow: /dashboard
+Disallow: /goals
+Disallow: /roadmap
+Disallow: /assessments
+Disallow: /sessions
+Disallow: /active-recall
+Disallow: /review-center
+Disallow: /practice
+Disallow: /projects
+Disallow: /resources
+Disallow: /reports
+Disallow: /settings
+
+Sitemap: /sitemap.xml

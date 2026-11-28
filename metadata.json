@@ -1,0 +1,6 @@
+{
+  "name": "SkillForge",
+  "description": "Evidence-based personal learning management system for mastering any skill with goals, roadmaps, active recall, spaced repetition, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
